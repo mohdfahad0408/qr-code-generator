@@ -61,18 +61,19 @@ function generateQR() {
         colorLight: "#ffffff",
     });
 
-    setTimeout(() => {
-        let img = qrBox.querySelector("img");
+     setTimeout(() => {
         let canvas = qrBox.querySelector("canvas");
+        if (!canvas) return;
 
-        if (img) {
-            download.href = img.src;
-        } else if (canvas) {
-            download.href = canvas.toDataURL("image/png");
-        }
-        
+        let url = canvas.toDataURL("image/png");
 
-        download.setAttribute("download", "qr-code.png");
+        download.onclick = function () {
+            let tempLink = document.createElement("a");
+            tempLink.href = url;
+            tempLink.download = "qr-code.png";
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink);
+        };
     }, 300);
-
 }
